@@ -2,7 +2,7 @@
 
 Incident management and KTLO operations platform: incidents against severity-based SLAs, alerts turned into deduplicated incidents, escalation through an on-call rotation without polling, real-time console, and KTLO analytics with AI-drafted root cause analyses.
 
-This site documents how it is built and how it is operated. The interface contract every module implements is [contracts.md](https://github.com/marcelo-roman/incident-ops/blob/main/contracts/contracts.md).
+This site documents how it is built and how it is operated. The interface contract every module implements is [contracts.md](https://github.com/marceloroman-labs/incident-ops/blob/main/contracts/contracts.md).
 
 ## Live
 
@@ -11,7 +11,7 @@ This site documents how it is built and how it is operated. The interface contra
 | Operations console | <https://incidents.marceloroman.com.br> |
 | Incidents API (Swagger) | <https://incidents-api.marceloroman.com.br/swagger> |
 | Insights API (OpenAPI) | <https://incidents-insights.marceloroman.com.br/docs> |
-| Source and local stack | <https://github.com/marcelo-roman/incident-ops> |
+| Source and local stack | <https://github.com/marceloroman-labs/incident-ops> |
 
 ## System at a glance
 
@@ -43,16 +43,16 @@ flowchart LR
 
 ## Modules
 
-All modules live in one repository, [marcelo-roman/incident-ops](https://github.com/marcelo-roman/incident-ops). Each bounded context is one module ([context map](architecture/context-map.md)).
+All modules live in one repository, [marceloroman-labs/incident-ops](https://github.com/marceloroman-labs/incident-ops). Each bounded context is one module ([context map](architecture/context-map.md)).
 
 | Module | Bounded context | Role |
 | --- | --- | --- |
-| [`services/api`](https://github.com/marcelo-roman/incident-ops/tree/main/services/api) | Incident Management | system of record, SLA clock, alert ingestion, real-time hub |
-| [`services/functions`](https://github.com/marcelo-roman/incident-ops/tree/main/services/functions) | Escalation | SLA timers, escalation, notifications |
-| [`services/insights`](https://github.com/marcelo-roman/incident-ops/tree/main/services/insights) | Operational Analytics | KTLO analytics and RCA drafts |
-| [`apps/web`](https://github.com/marcelo-roman/incident-ops/tree/main/apps/web) | Operations Console | operations console |
-| [`infra`](https://github.com/marcelo-roman/incident-ops/tree/main/infra) | | Bicep, Azure DevOps samples, delivery scripts |
-| [`docs`](https://github.com/marcelo-roman/incident-ops/tree/main/docs) | | this site |
-| [`contracts`](https://github.com/marcelo-roman/incident-ops/tree/main/contracts) | | the contract every module implements |
-| [`local`](https://github.com/marcelo-roman/incident-ops/tree/main/local) | | local stack configuration: Prometheus, Alertmanager, Service Bus emulator |
-| [`.github/workflows`](https://github.com/marcelo-roman/incident-ops/tree/main/.github/workflows) | | one path-filtered workflow per module and a reusable container app deploy |
+| [`services/api`](https://github.com/marceloroman-labs/incident-ops/tree/main/services/api) | Incident Management | system of record, SLA clock, alert ingestion, real-time hub |
+| [`services/functions`](https://github.com/marceloroman-labs/incident-ops/tree/main/services/functions) | Escalation | SLA timers, escalation, notifications |
+| [`services/insights`](https://github.com/marceloroman-labs/incident-ops/tree/main/services/insights) | Operational Analytics | KTLO analytics and RCA drafts |
+| [`apps/web`](https://github.com/marceloroman-labs/incident-ops/tree/main/apps/web) | Operations Console | operations console |
+| [`infra`](https://github.com/marceloroman-labs/incident-ops/tree/main/infra) | | Bicep, Azure DevOps samples, delivery scripts |
+| [`docs`](https://github.com/marceloroman-labs/incident-ops/tree/main/docs) | | this site |
+| [`contracts`](https://github.com/marceloroman-labs/incident-ops/tree/main/contracts) | | the contract every module implements |
+| [`local`](https://github.com/marceloroman-labs/incident-ops/tree/main/local) | | local stack configuration: Prometheus, Alertmanager, Service Bus emulator |
+| [`.github/workflows`](https://github.com/marceloroman-labs/incident-ops/tree/main/.github/workflows) | | one path-filtered workflow per module and a reusable container app deploy |

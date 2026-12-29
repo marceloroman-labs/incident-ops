@@ -4,7 +4,7 @@ Azure resources, how traffic reaches them, how code gets there, and how it is se
 
 ## Azure topology
 
-Region `eastus2`, resource group `rg-incident-ops`. All resources are defined in Bicep in [`infra/bicep`](https://github.com/marcelo-roman/incident-ops/tree/main/infra/bicep) ([ADR 0005](../adr/0005-bicep-for-infrastructure.md)).
+Region `eastus2`, resource group `rg-incident-ops`. All resources are defined in Bicep in [`infra/bicep`](https://github.com/marceloroman-labs/incident-ops/tree/main/infra/bicep) ([ADR 0005](../adr/0005-bicep-for-infrastructure.md)).
 
 ```mermaid
 flowchart TB
@@ -55,7 +55,7 @@ Hosting rationale: [ADR 0004](../adr/0004-container-apps-for-hosting.md).
 
 ## Power states
 
-The environment is started on request and powered down every day at 05:00 UTC by [`power.yml`](https://github.com/marcelo-roman/incident-ops/blob/main/.github/workflows/power.yml), which runs [`infra/scripts/power.sh`](https://github.com/marcelo-roman/incident-ops/blob/main/infra/scripts/power.sh). The documentation site on GitHub Pages is always on.
+The environment is started on request and powered down every day at 05:00 UTC by [`power.yml`](https://github.com/marceloroman-labs/incident-ops/blob/main/.github/workflows/power.yml), which runs [`infra/scripts/power.sh`](https://github.com/marceloroman-labs/incident-ops/blob/main/infra/scripts/power.sh). The documentation site on GitHub Pages is always on.
 
 | | On | Off |
 | --- | --- | --- |
@@ -65,11 +65,11 @@ The environment is started on request and powered down every day at 05:00 UTC by
 | Availability test and alert rules | enabled | disabled |
 | Console | live | full-width notice that the demo environment is paused |
 
-Infrastructure deploys from `infra.yml` keep the current state. The repository variable `KEEP_ON_UNTIL` (UTC date) skips the nightly power down through that date. Costs per state and the operator steps are in the [infrastructure README](https://github.com/marcelo-roman/incident-ops/blob/main/infra/README.md#power-states).
+Infrastructure deploys from `infra.yml` keep the current state. The repository variable `KEEP_ON_UNTIL` (UTC date) skips the nightly power down through that date. Costs per state and the operator steps are in the [infrastructure README](https://github.com/marceloroman-labs/incident-ops/blob/main/infra/README.md#power-states).
 
 ## Runtime configuration
 
-Every module reads configuration from environment variables injected by Bicep (production) or Docker Compose (local). Names are fixed by the [contract](https://github.com/marcelo-roman/incident-ops/blob/main/contracts/contracts.md#runtime-configuration); a module that needs a new setting proposes a contract change first.
+Every module reads configuration from environment variables injected by Bicep (production) or Docker Compose (local). Names are fixed by the [contract](https://github.com/marceloroman-labs/incident-ops/blob/main/contracts/contracts.md#runtime-configuration); a module that needs a new setting proposes a contract change first.
 
 | Module | Variables | Production value | Local value |
 | --- | --- | --- | --- |
@@ -96,7 +96,7 @@ Identity-based settings (`__fullyQualifiedNamespace`, `__accountName`, `AuthType
 
 ## Delivery pipeline
 
-GitHub Actions is the delivery system. The repository holds one workflow per module in [`.github/workflows/`](https://github.com/marcelo-roman/incident-ops/tree/main/.github/workflows), each filtered by path, so a pull request runs only the workflows of the modules it changes. Deploy jobs run only on `main` behind the GitHub environment `production` with required reviewers. Azure login is OpenID Connect (`azure/login@v2`) with federated credentials for `repo:marcelo-roman/incident-ops`, so no Azure secret is stored.
+GitHub Actions is the delivery system. The repository holds one workflow per module in [`.github/workflows/`](https://github.com/marceloroman-labs/incident-ops/tree/main/.github/workflows), each filtered by path, so a pull request runs only the workflows of the modules it changes. Deploy jobs run only on `main` behind the GitHub environment `production` with required reviewers. Azure login is OpenID Connect (`azure/login@v2`) with federated credentials for `repo:marcelo-roman/incident-ops`, so no Azure secret is stored.
 
 ```mermaid
 sequenceDiagram
@@ -144,7 +144,7 @@ sequenceDiagram
 
 Every workflow also triggers on changes to its own file; the four application workflows also run on pull requests that change `contracts/**`. Steps run with `defaults.run.working-directory` set to the module.
 
-[`infra/azure-devops/`](https://github.com/marcelo-roman/incident-ops/tree/main/infra/azure-devops) holds one Azure DevOps pipeline per deployable with the same stages and `trigger.paths.include` filters. They are samples and are not wired to a project; the mapping is in [quality gates](../engineering/quality-gates.md#github-actions-and-azure-devops-equivalents).
+[`infra/azure-devops/`](https://github.com/marceloroman-labs/incident-ops/tree/main/infra/azure-devops) holds one Azure DevOps pipeline per deployable with the same stages and `trigger.paths.include` filters. They are samples and are not wired to a project; the mapping is in [quality gates](../engineering/quality-gates.md#github-actions-and-azure-devops-equivalents).
 
 ## Security
 

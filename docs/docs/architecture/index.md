@@ -1,6 +1,6 @@
 # Architecture overview
 
-Incident Ops is the system an operations team uses to open, acknowledge, mitigate and resolve incidents against a severity-based SLA, to turn alerts into incidents, to get paged when nobody acknowledges, and to measure KTLO load from the history. Every interface is defined in the [contract](https://github.com/marcelo-roman/incident-ops/blob/main/contracts/contracts.md); these pages explain how the pieces fit and why.
+Incident Ops is the system an operations team uses to open, acknowledge, mitigate and resolve incidents against a severity-based SLA, to turn alerts into incidents, to get paged when nobody acknowledges, and to measure KTLO load from the history. Every interface is defined in the [contract](https://github.com/marceloroman-labs/incident-ops/blob/main/contracts/contracts.md); these pages explain how the pieces fit and why.
 
 | Page | Covers |
 | --- | --- |

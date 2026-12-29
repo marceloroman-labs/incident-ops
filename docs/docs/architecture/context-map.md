@@ -1,15 +1,15 @@
 # Context map
 
-Incident Ops is split into four bounded contexts. Each one is a module in the repository, has its own model and its own vocabulary, and talks to the others only through the published contract: the HTTP API and the CloudEvents defined in [contracts.md](https://github.com/marcelo-roman/incident-ops/blob/main/contracts/contracts.md).
+Incident Ops is split into four bounded contexts. Each one is a module in the repository, has its own model and its own vocabulary, and talks to the others only through the published contract: the HTTP API and the CloudEvents defined in [contracts.md](https://github.com/marceloroman-labs/incident-ops/blob/main/contracts/contracts.md).
 
 ## Bounded contexts
 
 | Context | Module | Owns | Core model |
 | --- | --- | --- | --- |
-| Incident Management | [`services/api`](https://github.com/marcelo-roman/incident-ops/tree/main/services/api) | incidents and their timeline, SLA clock, escalation level, alert deduplication, service catalog, on-call rotation; system of record | `Incident` aggregate with `TimelineEntry` and `SlaClock`, `Service`, `OnCallRotation` |
-| Escalation | [`services/functions`](https://github.com/marcelo-roman/incident-ops/tree/main/services/functions) | acknowledgement watches, escalation decisions, paging decisions | `AcknowledgementWatch` aggregate, `EscalationDecision`, `PagingDecision` |
-| Operational Analytics | [`services/insights`](https://github.com/marcelo-roman/incident-ops/tree/main/services/insights) | KTLO measures, recurring issue clusters, volume anomalies, RCA drafts; never changes an incident | `IncidentRecord`, `IncidentHistory`, `KpiCalculator`, `RecurringIssueDetector`, `VolumeAnomalyDetector`, `RcaDraft` |
-| Operations Console | [`apps/web`](https://github.com/marcelo-roman/incident-ops/tree/main/apps/web) | the operator's view: SLA countdowns, allowed actions, filters, live updates | `features/*/domain` modules: SLA clocks, status transitions, validation schemas |
+| Incident Management | [`services/api`](https://github.com/marceloroman-labs/incident-ops/tree/main/services/api) | incidents and their timeline, SLA clock, escalation level, alert deduplication, service catalog, on-call rotation; system of record | `Incident` aggregate with `TimelineEntry` and `SlaClock`, `Service`, `OnCallRotation` |
+| Escalation | [`services/functions`](https://github.com/marceloroman-labs/incident-ops/tree/main/services/functions) | acknowledgement watches, escalation decisions, paging decisions | `AcknowledgementWatch` aggregate, `EscalationDecision`, `PagingDecision` |
+| Operational Analytics | [`services/insights`](https://github.com/marceloroman-labs/incident-ops/tree/main/services/insights) | KTLO measures, recurring issue clusters, volume anomalies, RCA drafts; never changes an incident | `IncidentRecord`, `IncidentHistory`, `KpiCalculator`, `RecurringIssueDetector`, `VolumeAnomalyDetector`, `RcaDraft` |
+| Operations Console | [`apps/web`](https://github.com/marceloroman-labs/incident-ops/tree/main/apps/web) | the operator's view: SLA countdowns, allowed actions, filters, live updates | `features/*/domain` modules: SLA clocks, status transitions, validation schemas |
 
 ## Map
 
@@ -93,6 +93,6 @@ The same real-world incident is a different thing in each context, and each cont
 ## Rules that keep the map honest
 
 - Only Incident Management changes an incident. Other contexts ask through the API.
-- A change to the published language starts in [contracts.md](https://github.com/marcelo-roman/incident-ops/blob/main/contracts/contracts.md), reviewed through [CODEOWNERS](https://github.com/marcelo-roman/incident-ops/blob/main/.github/CODEOWNERS); pull requests that touch `contracts/` run the workflows of all four contexts.
+- A change to the published language starts in [contracts.md](https://github.com/marceloroman-labs/incident-ops/blob/main/contracts/contracts.md), reviewed through [CODEOWNERS](https://github.com/marceloroman-labs/incident-ops/blob/main/.github/CODEOWNERS); pull requests that touch `contracts/` run the workflows of all four contexts.
 - Anti-corruption layers are checked by architecture tests: the Escalation domain does not see upstream DTOs, and import-linter keeps the Analytics domain free of HTTP and serialization frameworks ([code structure](code-structure.md)).
 - Decisions behind this split: [ADR 0006](../adr/0006-cloudevents-envelope.md) (published language), [ADR 0008](../adr/0008-tactical-ddd-rich-aggregates-and-value-objects.md) (tactical model), [ADR 0009](../adr/0009-transactional-outbox-for-integration-events.md) (event delivery).

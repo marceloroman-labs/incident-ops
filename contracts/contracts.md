@@ -20,7 +20,7 @@ Shared contract between the Incident Ops modules. Every module implements agains
 
 ## Modules
 
-Every module lives in the `marcelo-roman/incident-ops` repository.
+Every module lives in the `marceloroman-labs/incident-ops` repository.
 
 | Path | Bounded context | Role | Stack |
 | --- | --- | --- | --- |

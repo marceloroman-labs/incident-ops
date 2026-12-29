@@ -102,7 +102,7 @@ The API key is accepted as `X-Api-Key`, `Authorization: Bearer <key>` (Alertmana
 
 ## Prometheus rules
 
-Evaluated every 15 s against the API's `/metrics`. The rules file and its unit tests live in [`local/prometheus/`](https://github.com/marcelo-roman/incident-ops/tree/main/local/prometheus), checked by `promtool` in the `platform` workflow.
+Evaluated every 15 s against the API's `/metrics`. The rules file and its unit tests live in [`local/prometheus/`](https://github.com/marceloroman-labs/incident-ops/tree/main/local/prometheus), checked by `promtool` in the `platform` workflow.
 
 | Alert | Expression (summary) | For | Severity | Incident |
 | --- | --- | --- | --- | --- |
@@ -184,7 +184,7 @@ Locally the `engineering-lead` receiver posts to the `notification-sink` echo se
 
 ## Azure Monitor
 
-Defined in Bicep in [`infra/bicep/modules/alerting.bicep`](https://github.com/marcelo-roman/incident-ops/blob/main/infra/bicep/modules/alerting.bicep). All rules route to one Action Group whose webhook targets `/api/alerts/azure-monitor?code=<key>` with the common alert schema enabled.
+Defined in Bicep in [`infra/bicep/modules/alerting.bicep`](https://github.com/marceloroman-labs/incident-ops/blob/main/infra/bicep/modules/alerting.bicep). All rules route to one Action Group whose webhook targets `/api/alerts/azure-monitor?code=<key>` with the common alert schema enabled.
 
 | Rule | Signal | Condition | Severity | `customProperties.service` |
 | --- | --- | --- | --- | --- |

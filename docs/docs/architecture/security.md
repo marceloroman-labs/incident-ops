@@ -1,6 +1,6 @@
 # Security
 
-Nothing in Incident Ops is anonymous except health checks. People sign in to the console with one shared demo account and receive a signed access token; services authenticate with the API key. The decision and the alternatives are in [ADR 0011](../adr/0011-demo-authentication-with-signed-jwt-and-service-api-keys.md); the wire format is fixed by the [contract](https://github.com/marcelo-roman/incident-ops/blob/main/contracts/contracts.md#authentication).
+Nothing in Incident Ops is anonymous except health checks. People sign in to the console with one shared demo account and receive a signed access token; services authenticate with the API key. The decision and the alternatives are in [ADR 0011](../adr/0011-demo-authentication-with-signed-jwt-and-service-api-keys.md); the wire format is fixed by the [contract](https://github.com/marceloroman-labs/incident-ops/blob/main/contracts/contracts.md#authentication).
 
 ## Callers and credentials
 
@@ -72,7 +72,7 @@ The console keeps the token in memory and in `sessionStorage` until `expiresAt`,
 | Token signing key | GitHub secret `AUTH_SIGNING_KEY` | API (`Auth__SigningKey`), Insights (`AUTH_SIGNING_KEY`) |
 | Demo password | GitHub secret `DEMO_PASSWORD` | API (`Auth__DemoPassword`) |
 
-The demo username comes from the repository variable `DEMO_USERNAME` (default `demo`). Bicep receives the secrets as `@secure()` parameters and stores them as Container Apps secrets referenced by `secretRef`. Locally, [`.env.example`](https://github.com/marcelo-roman/incident-ops/blob/main/.env.example) carries local-only values.
+The demo username comes from the repository variable `DEMO_USERNAME` (default `demo`). Bicep receives the secrets as `@secure()` parameters and stores them as Container Apps secrets referenced by `secretRef`. Locally, [`.env.example`](https://github.com/marceloroman-labs/incident-ops/blob/main/.env.example) carries local-only values.
 
 ## Limits
 

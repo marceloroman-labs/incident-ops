@@ -4,7 +4,7 @@ Severity describes impact, not effort or urgency of a fix. When in doubt, pick t
 
 ## SLA policy
 
-Source of truth: [contracts.md](https://github.com/marcelo-roman/incident-ops/blob/main/contracts/contracts.md#sla-policy). The API computes deadlines from this table.
+Source of truth: [contracts.md](https://github.com/marceloroman-labs/incident-ops/blob/main/contracts/contracts.md#sla-policy). The API computes deadlines from this table.
 
 | Severity | Acknowledge within | Resolve within | Pages | Escalation |
 | --- | --- | --- | --- | --- |

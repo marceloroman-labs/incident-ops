@@ -161,4 +161,4 @@ The GitHub Actions workflows that deploy every module live at the repository roo
 
 ## Conventions across modules
 
-From the [contract](https://github.com/marcelo-roman/incident-ops/blob/main/contracts/contracts.md#conventions): English names, no code comments, early return, one responsibility per type, short functions, domain rules only in the domain layer, configuration via environment variables. How these are tested: [testing strategy](../engineering/testing-strategy.md). Why the model is shaped this way: [ADR 0008](../adr/0008-tactical-ddd-rich-aggregates-and-value-objects.md).
+From the [contract](https://github.com/marceloroman-labs/incident-ops/blob/main/contracts/contracts.md#conventions): English names, no code comments, early return, one responsibility per type, short functions, domain rules only in the domain layer, configuration via environment variables. How these are tested: [testing strategy](../engineering/testing-strategy.md). Why the model is shaped this way: [ADR 0008](../adr/0008-tactical-ddd-rich-aggregates-and-value-objects.md).
