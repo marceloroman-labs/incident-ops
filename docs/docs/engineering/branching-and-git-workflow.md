@@ -1,6 +1,6 @@
 # Branching and git workflow
 
-Trunk-based development with short-lived branches in one repository, [marcelo-roman/incident-ops](https://github.com/marcelo-roman/incident-ops). `main` is always releasable and is what production runs. Every module lives in the same repository, so one pull request can change a contract and the modules that implement it ([ADR 0010](../adr/0010-monorepo-with-path-filtered-pipelines-and-codeowners.md)).
+Trunk-based development with short-lived branches in one repository, [marceloroman-labs/incident-ops](https://github.com/marceloroman-labs/incident-ops). `main` is always releasable and is what production runs. Every module lives in the same repository, so one pull request can change a contract and the modules that implement it ([ADR 0010](../adr/0010-monorepo-with-path-filtered-pipelines-and-codeowners.md)).
 
 ## Branches
 
@@ -49,7 +49,7 @@ Each workflow runs only when its paths change. The check names below are the job
 
 ## Code owners
 
-[`.github/CODEOWNERS`](https://github.com/marcelo-roman/incident-ops/blob/main/.github/CODEOWNERS) starts with a catch-all and then assigns an owner per top-level path: `services/api/`, `services/functions/`, `services/insights/`, `apps/web/`, `infra/`, `docs/`, `local/`, `.github/`, and `contracts/` last so its rule takes precedence. With "require review from code owners" on the `main` ruleset, a pull request that touches `contracts/contracts.md`, a workflow or an Azure DevOps sample cannot merge without that owner's approval.
+[`.github/CODEOWNERS`](https://github.com/marceloroman-labs/incident-ops/blob/main/.github/CODEOWNERS) starts with a catch-all and then assigns an owner per top-level path: `services/api/`, `services/functions/`, `services/insights/`, `apps/web/`, `infra/`, `docs/`, `local/`, `.github/`, and `contracts/` last so its rule takes precedence. With "require review from code owners" on the `main` ruleset, a pull request that touches `contracts/contracts.md`, a workflow or an Azure DevOps sample cannot merge without that owner's approval.
 
 ## Required checks per path
 
@@ -78,7 +78,7 @@ Configured on `main`. The repository lives on GitHub, so the enforcing mechanism
 
 ## Deploys only from `main`
 
-Deploy jobs run only on a push to `main`. The power workflow, [`power.yml`](https://github.com/marcelo-roman/incident-ops/blob/main/.github/workflows/power.yml), starts and stops the Azure environment on `workflow_dispatch` and powers it down on a daily `schedule`; GitHub runs scheduled workflows on the default branch only, and a manual run on another branch is skipped by its job guard. Three controls make sure that editing a workflow in a pull request cannot deploy or change the power state from another branch:
+Deploy jobs run only on a push to `main`. The power workflow, [`power.yml`](https://github.com/marceloroman-labs/incident-ops/blob/main/.github/workflows/power.yml), starts and stops the Azure environment on `workflow_dispatch` and powers it down on a daily `schedule`; GitHub runs scheduled workflows on the default branch only, and a manual run on another branch is skipped by its job guard. Three controls make sure that editing a workflow in a pull request cannot deploy or change the power state from another branch:
 
 | Layer | Control |
 | --- | --- |

@@ -24,7 +24,7 @@ A PR waiting more than one business day is raised at standup by the author, not 
 ## Reviewer checklist
 
 1. **Correctness**: does it do what the acceptance criteria say, including error paths and concurrency?
-2. **Contract**: does it match [contracts.md](https://github.com/marcelo-roman/incident-ops/blob/main/contracts/contracts.md)? Is any change additive?
+2. **Contract**: does it match [contracts.md](https://github.com/marceloroman-labs/incident-ops/blob/main/contracts/contracts.md)? Is any change additive?
 3. **Design**: domain rules in the domain; endpoints and handlers thin; one responsibility per type.
 4. **Tests**: do they fail without the change? Do they test behavior rather than implementation?
 5. **Operability**: logs with correlation ids, telemetry, alerts, configuration via environment.

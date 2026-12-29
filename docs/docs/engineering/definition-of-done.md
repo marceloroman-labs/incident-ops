@@ -5,7 +5,7 @@ Done means running in production, observable, and nothing left for someone else 
 ## Code
 
 - [ ] Merged to `main` through a pull request with one approval ([code review guidelines](code-review-guidelines.md)).
-- [ ] Follows the [conventions](https://github.com/marcelo-roman/incident-ops/blob/main/contracts/contracts.md#conventions): English, no comments, early return, one responsibility per type, domain rules in the domain layer.
+- [ ] Follows the [conventions](https://github.com/marceloroman-labs/incident-ops/blob/main/contracts/contracts.md#conventions): English, no comments, early return, one responsibility per type, domain rules in the domain layer.
 - [ ] No TODOs, commented-out code or feature flags left without a removal work item.
 
 ## Quality

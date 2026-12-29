@@ -38,7 +38,7 @@ Open <http://127.0.0.1:8000>. `mkdocs build --strict` is the same check CI runs.
 
 - Diagrams are Mermaid in fenced blocks (` ```mermaid `), rendered client-side by Material for MkDocs.
 - Links between pages are relative paths to `.md` files; strict mode fails the build on broken links and anchors.
-- Links to code use `https://github.com/marcelo-roman/incident-ops/tree/main/<path>` for folders and `/blob/main/<path>` for files.
+- Links to code use `https://github.com/marceloroman-labs/incident-ops/tree/main/<path>` for folders and `/blob/main/<path>` for files.
 - New pages are added to `nav` in `mkdocs.yml`.
 - Admonitions (`!!! note`) and content tabs (`=== "Tab"`) are enabled.
 

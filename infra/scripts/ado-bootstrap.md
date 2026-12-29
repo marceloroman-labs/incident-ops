@@ -85,7 +85,7 @@ Approvals and checks live in Azure DevOps, not in YAML, so a pull request cannot
 
 ## Pipelines
 
-Create one pipeline per file: Pipelines → New pipeline → GitHub → `marcelo-roman/incident-ops` → Existing YAML → `/infra/azure-devops/<name>.yml`. Name each pipeline after its file (`api`, `functions`, `insights`, `web`, `infra`). Grant each one permission to `vg-incident-ops`, `sc-incident-ops`, `ghcr-marcelo-roman` and `incident-ops-prod` on its first run.
+Create one pipeline per file: Pipelines → New pipeline → GitHub → `marceloroman-labs/incident-ops` → Existing YAML → `/infra/azure-devops/<name>.yml`. Name each pipeline after its file (`api`, `functions`, `insights`, `web`, `infra`). Grant each one permission to `vg-incident-ops`, `sc-incident-ops`, `ghcr-marcelo-roman` and `incident-ops-prod` on its first run.
 
 `infra.yml`:
 

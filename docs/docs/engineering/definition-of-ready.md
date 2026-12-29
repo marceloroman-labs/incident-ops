@@ -9,7 +9,7 @@ A work item is Ready when the team can start it on day one of the sprint and fin
 | 1 | Title states the outcome, not the task | "Operator sees escalation level on incident list", not "Add column" |
 | 2 | User/business value in one sentence | `As <role>, I need <capability>, so that <outcome>` or the bug's impact |
 | 3 | Acceptance criteria are testable | Given/When/Then, each one maps to at least one test |
-| 4 | Contract impact known | Touches [contracts.md](https://github.com/marcelo-roman/incident-ops/blob/main/contracts/contracts.md)? Then a contract PR or ADR is linked and reviewed first |
+| 4 | Contract impact known | Touches [contracts.md](https://github.com/marceloroman-labs/incident-ops/blob/main/contracts/contracts.md)? Then a contract PR or ADR is linked and reviewed first |
 | 5 | Estimated by the team | Story points, Fibonacci; anything above 8 is split |
 | 6 | Dependencies named and unblocked | Linked with `Predecessor`; external ones confirmed with a date in the [risk log](../leadership/risk-and-dependency-log.md) |
 | 7 | Non-functional requirements stated | Latency, telemetry, security, data retention where relevant |

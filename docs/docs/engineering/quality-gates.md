@@ -1,8 +1,8 @@
 # Quality gates
 
-What CI enforces, per workflow. CI is GitHub Actions: one workflow per module in [`.github/workflows/`](https://github.com/marcelo-roman/incident-ops/tree/main/.github/workflows), each filtered by path, so a pull request runs the gates of the modules it changes. A failed gate blocks merge ([branching](branching-and-git-workflow.md#required-checks-per-path)).
+What CI enforces, per workflow. CI is GitHub Actions: one workflow per module in [`.github/workflows/`](https://github.com/marceloroman-labs/incident-ops/tree/main/.github/workflows), each filtered by path, so a pull request runs the gates of the modules it changes. A failed gate blocks merge ([branching](branching-and-git-workflow.md#required-checks-per-path)).
 
-[`infra/azure-devops/`](https://github.com/marcelo-roman/incident-ops/tree/main/infra/azure-devops) holds the Azure DevOps equivalent of each deployable's pipeline, with the same stages and path filters. They are samples and are not wired to a project.
+[`infra/azure-devops/`](https://github.com/marceloroman-labs/incident-ops/tree/main/infra/azure-devops) holds the Azure DevOps equivalent of each deployable's pipeline, with the same stages and path filters. They are samples and are not wired to a project.
 
 ## Common to every module
 
@@ -53,7 +53,7 @@ These are review-time expectations today, not CI gates:
 
 ## Linter configuration
 
-The repository-level linters read their configuration from the repository root, so the editor and CI report the same findings. [`.vscode/extensions.json`](https://github.com/marcelo-roman/incident-ops/blob/main/.vscode/extensions.json) recommends the matching VS Code extensions.
+The repository-level linters read their configuration from the repository root, so the editor and CI report the same findings. [`.vscode/extensions.json`](https://github.com/marceloroman-labs/incident-ops/blob/main/.vscode/extensions.json) recommends the matching VS Code extensions.
 
 | Linter | Configuration | Scope |
 | --- | --- | --- |

@@ -23,7 +23,7 @@ The 10:30 start aligns with the rotation handover so the incoming primary starts
 
 ## On-call rotation
 
-Matches the [contract](https://github.com/marcelo-roman/incident-ops/blob/main/contracts/contracts.md#on-call-and-escalation) and `GET /api/oncall/current`.
+Matches the [contract](https://github.com/marceloroman-labs/incident-ops/blob/main/contracts/contracts.md#on-call-and-escalation) and `GET /api/oncall/current`.
 
 | Parameter | Value |
 | --- | --- |

@@ -18,7 +18,7 @@ Format: [MADR](https://adr.github.io/madr/). One record per decision that is exp
 
 ## When to write one
 
-- It changes a contract in [contracts.md](https://github.com/marcelo-roman/incident-ops/blob/main/contracts/contracts.md).
+- It changes a contract in [contracts.md](https://github.com/marceloroman-labs/incident-ops/blob/main/contracts/contracts.md).
 - It picks a managed service, a framework or a hosting model.
 - Reversing it would take more than one sprint.
 
